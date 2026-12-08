@@ -32,6 +32,7 @@
 #include "Sdc.hh"
 #include "Sta.hh"
 #include "StringUtil.hh"
+#include "power/FstReader.hh"
 #include "power/SaifReader.hh"
 #include "power/VcdParse.hh"
 #include "power/VcdReader.hh"
@@ -216,6 +217,18 @@ read_vcd_file(const char *filename,
   Sta *sta = Sta::sta();
   sta->ensureLibLinked();
   readVcdActivities(filename, scope, mode, begin_time, end_time, sta);
+}
+
+void
+read_fst_file(const char *filename,
+              const char *scope,
+              const Mode *mode,
+              int64_t begin_time,
+              int64_t end_time)
+{
+  Sta *sta = Sta::sta();
+  sta->ensureLibLinked();
+  readFstActivities(filename, scope, mode, begin_time, end_time, sta);
 }
 
 ////////////////////////////////////////////////////////////////

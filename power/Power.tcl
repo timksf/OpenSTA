@@ -39,7 +39,7 @@ define_cmd_args "report_power" \
       [> filename] [>> filename] } \
   -help {The `report_power` command uses static power analysis based on propagated or annotated pin activities in the circuit using Liberty power models. The internal, switching, leakage and total power are reported. Design power is reported separately for combinational, sequential, macro and pad groups. Power values are reported in watts.
 
-The `read_vcd` or `read_saif` commands can be used to read activities from a file based on simulation. If no simulation activities are available, the `set_power_activity` command should be used to set the activity of input ports or pins in the design. The default input activity and duty for inputs are 0.1 and 0.5 respectively. The activities are propagated from annotated input ports or pins through gates and used in the power calculations.
+The `read_vcd`, `read_fst` or `read_saif` commands can be used to read activities from a file based on simulation. If no simulation activities are available, the `set_power_activity` command should be used to set the activity of input ports or pins in the design. The default input activity and duty for inputs are 0.1 and 0.5 respectively. The activities are propagated from annotated input ports or pins through gates and used in the power calculations.
 
 ```
 Group                  Internal  Switching    Leakage      Total
@@ -309,6 +309,43 @@ proc read_vcd { args } {
 
 ################################################################
 
+define_cmd_args "read_fst" \
+  {[-scope scope] [-mode mode_name] [-begin_time begin_time] [-end_time end_time] filename} \
+  -help {The `read_fst` command reads an FST (Fast Signal Trace) file from a Verilog or VHDL simulation, as written by Verilator, Icarus Verilog, GHDL or GTKWave's vcd2fst, and extracts activities and duty cycles for use in power estimation. FST files are much smaller than VCD files. Names are matched to the design like `read_vcd` does. Annotated activities are propagated to the fanout of the annotated pins.} \
+  -arg_help {
+    -scope {The FST scope of the current design to extract simulation data. Typically the test bench name and design under test instance name. Scope levels are separated with '/'.}
+    -mode {Mode to annotate activities.}
+    -begin_time {Ignore FST activity before this time.}
+    -end_time {Ignore FST activity after this time.}
+    filename {The name of the FST file to read.}
+  }
+
+proc read_fst { args } {
+  variable vcd_null_time
+
+  parse_key_args "read_fst" args \
+    keys {-scope -mode -begin_time -end_time} flags {}
+
+  check_argc_eq1 "read_fst" $args
+  set filename [file_tilde_expand [lindex $args 0]]
+  set scope ""
+  if { [info exists keys(-scope)] } {
+    set scope $keys(-scope)
+  }
+  set mode [parse_mode keys]
+  set begin_time $vcd_null_time
+  if { [info exists keys(-begin_time)] } {
+    set begin_time $keys(-begin_time)
+  }
+  set end_time $vcd_null_time
+  if { [info exists keys(-end_time)] } {
+    set end_time $keys(-end_time)
+  }
+  read_fst_file $filename $scope $mode $begin_time $end_time
+}
+
+################################################################
+
 define_cmd_args "read_saif" { [-scope scope] filename } \
   -help {The `read_saif` command reads a SAIF (Switching Activity Interchange Format) file from a Verilog simulation and extracts activities and duty cycles for use in power estimation. A SAIF name that matches a net annotates the pins connected to the net. A name that matches a pin but not a net annotates that pin. Files compressed with gzip are supported. Annotated activities are propagated to the fanout of the annotated pins.} \
   -arg_help {
@@ -397,7 +434,7 @@ proc set_power_activity_mode { args } {
 
 define_cmd_args "report_activity_annotation" { [-report_unannotated] \
                                                  [-report_annotated] } \
-  -help {Report a summary of pins that are annotated by `read_vcd`, `read_saif`, `set_power_activity` or the activity simulation (`simulate_power_activity`, `set_power_activity_mode`). Sequential internal pins and hierarchical pins are ignored.} \
+  -help {Report a summary of pins that are annotated by `read_vcd`, `read_fst`, `read_saif`, `set_power_activity` or the activity simulation (`simulate_power_activity`, `set_power_activity_mode`). Sequential internal pins and hierarchical pins are ignored.} \
   -arg_help {
     -report_unannotated {Report unannotated pins.}
     -report_annotated {Report annotated pins.}

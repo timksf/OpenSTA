@@ -25,7 +25,7 @@
 cmake_minimum_required (VERSION 3.16)
 
 project(STA VERSION 3.2.0
-  LANGUAGES CXX
+  LANGUAGES C CXX
 )
 
 option(CUDD_DIR "CUDD BDD package directory")
@@ -146,6 +146,9 @@ set(STA_SOURCE
   power/Power.cc
   power/ReportPower.cc
   power/VcdReader.cc
+  power/WaveformActivities.cc
+  power/FstParse.cc
+  power/FstReader.cc
   power/SaifReader.cc
   power/PowerSample.cc
   power/PowerSim.cc
@@ -551,6 +554,20 @@ target_include_directories(sta_swig
 set_property(TARGET sta_swig PROPERTY SWIG_USE_TARGET_INCLUDE_DIRECTORIES TRUE)
 
 ###########################################################
+# FST waveform reader (libfst, linked into OpenSTA)
+###########################################################
+
+add_library(fstapi OBJECT
+  libfst/fstapi.c
+  libfst/lz4.c
+  libfst/fastlz.c
+  )
+# Avoid needing an autoconf config.h.
+target_compile_definitions(fstapi PRIVATE FST_CONFIG_INCLUDE=<fstapi.h>)
+target_include_directories(fstapi PRIVATE libfst ${ZLIB_INCLUDE_DIRS})
+set_target_properties(fstapi PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+###########################################################
 # Library
 ###########################################################
 
@@ -578,6 +595,8 @@ target_sources(OpenSTA
 
   ${FLEX_SaifLex_OUTPUTS}
   ${BISON_SaifParse_OUTPUTS}
+
+  $<TARGET_OBJECTS:fstapi>
 )
 
 target_link_libraries(OpenSTA
@@ -610,6 +629,7 @@ target_include_directories(OpenSTA
   PRIVATE
   include/sta
   ${STA_HOME}
+  ${STA_HOME}/libfst
   ${CUDD_INCLUDE}
   # For flex to find location.hh
   ${CMAKE_CURRENT_BINARY_DIR}

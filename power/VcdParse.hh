@@ -126,6 +126,10 @@ public:
                        std::string_view id) = 0;
   // Called after all $var definitions have been read.
   virtual void endDefinitions() {}
+  // Return false if the values of a variable are not used, so a reader
+  // that can skip them (FstParse) does not read them. Called after
+  // endDefinitions.
+  virtual bool varIdUsed(std::string_view /* id */) { return true; }
   virtual void varAppendValue(const std::string &id,
                               VcdTime time,
                               char value) = 0;

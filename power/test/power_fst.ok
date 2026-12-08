@@ -1,0 +1,47 @@
+--- vcd2fst matches vcd ---
+Warning 198: ../../examples/gcd_sky130hd.v.gz line 527, module sky130_fd_sc_hd__tapvpwrvgnd_1 not found. Creating black box for TAP_11.
+Annotated 937 pin activities.
+Annotated 937 pin activities.
+full: 953 pins, 0 differences
+Annotated 937 pin activities.
+Annotated 937 pin activities.
+-begin_time 20000 -end_time 80000: 953 pins, 0 differences
+Annotated 937 pin activities.
+Annotated 937 pin activities.
+-begin_time 50000: 953 pins, 0 differences
+vcd           937
+unannotated     0
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.05e-04   2.27e-05   2.91e-10   3.27e-04  55.9%
+Combinational          9.24e-05   6.99e-05   6.88e-10   1.62e-04  27.7%
+Clock                  4.71e-05   4.83e-05   2.30e-11   9.54e-05  16.3%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  4.44e-04   1.41e-04   1.00e-09   5.85e-04 100.0%
+                          75.9%      24.1%       0.0%
+--- wrong file format ---
+Error: 811 ../../examples/gcd_sky130hd.vcd.gz is not an FST file.
+--- bus bit order ---
+iverilog
+Annotated 32 pin activities.
+ua0/A   1.000e+11 0.50 vcd
+ua1/A   5.000e+10 0.50 vcd
+ua2/A   2.500e+10 0.48 vcd
+ua3/A   1.200e+10 0.48 vcd
+ub0/A   1.000e+11 0.50 vcd
+ub1/A   5.000e+10 0.50 vcd
+ub2/A   2.500e+10 0.48 vcd
+ub3/A   1.200e+10 0.48 vcd
+verilator
+Annotated 32 pin activities.
+ua0/A   1.000e+11 0.50 vcd
+ua1/A   5.000e+10 0.50 vcd
+ua2/A   2.500e+10 0.48 vcd
+ua3/A   1.200e+10 0.48 vcd
+ub0/A   1.000e+11 0.50 vcd
+ub1/A   5.000e+10 0.50 vcd
+ub2/A   2.500e+10 0.48 vcd
+ub3/A   1.200e+10 0.48 vcd

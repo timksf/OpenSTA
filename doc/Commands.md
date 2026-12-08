@@ -1231,6 +1231,31 @@ Creates a net for each hierarchical net name.
 
 The `make_port` command creates a port on the top-level cell. `direction` is `input`, `output`, `bidirect`, `tristate`, `internal`, `power`, or `ground`.
 
+## read_fst
+
+<pre><code>read_fst
+    [<a href="#opt-read_fst-scope">-scope</a> scope]
+    [<a href="#opt-read_fst-mode">-mode</a> mode_name]
+    [<a href="#opt-read_fst-begin_time">-begin_time</a> begin_time]
+    [<a href="#opt-read_fst-end_time">-end_time</a> end_time]
+    filename</code></pre>
+
+The `read_fst` command reads an FST (Fast Signal Trace) file from a Verilog or VHDL simulation, as written by Verilator, Icarus Verilog, GHDL or GTKWave's vcd2fst, and extracts activities and duty cycles for use in power estimation. FST files are much smaller than VCD files. Names are matched to the design like `read_vcd` does. Annotated activities are propagated to the fanout of the annotated pins.
+
+### Options
+
+`-scope` {: #opt-read_fst-scope }
+: The FST scope of the current design to extract simulation data. Typically the test bench name and design under test instance name. Scope levels are separated with '/'.
+
+`-mode` {: #opt-read_fst-mode }
+: Mode to annotate activities.
+
+`-begin_time` {: #opt-read_fst-begin_time }
+: Ignore FST activity before this time.
+
+`-end_time` {: #opt-read_fst-end_time }
+: Ignore FST activity after this time.
+
 ## read_liberty
 
 <pre><code>read_liberty
@@ -1502,7 +1527,7 @@ The `replace_cell` command changes the cell of an instance. The replacement cell
     [<a href="#opt-report_activity_annotation-report_unannotated">-report_unannotated</a>]
     [<a href="#opt-report_activity_annotation-report_annotated">-report_annotated</a>]</code></pre>
 
-Report a summary of pins that are annotated by `read_vcd`, `read_saif`, `set_power_activity` or the activity simulation (`simulate_power_activity`, `set_power_activity_mode`). Sequential internal pins and hierarchical pins are ignored.
+Report a summary of pins that are annotated by `read_vcd`, `read_fst`, `read_saif`, `set_power_activity` or the activity simulation (`simulate_power_activity`, `set_power_activity_mode`). Sequential internal pins and hierarchical pins are ignored.
 
 ### Options
 
@@ -2151,7 +2176,7 @@ Report SPEF parasitic annotation completeness.
 
 The `report_power` command uses static power analysis based on propagated or annotated pin activities in the circuit using Liberty power models. The internal, switching, leakage and total power are reported. Design power is reported separately for combinational, sequential, macro and pad groups. Power values are reported in watts.
 
-The `read_vcd` or `read_saif` commands can be used to read activities from a file based on simulation. If no simulation activities are available, the `set_power_activity` command should be used to set the activity of input ports or pins in the design. The default input activity and duty for inputs are 0.1 and 0.5 respectively. The activities are propagated from annotated input ports or pins through gates and used in the power calculations.
+The `read_vcd`, `read_fst` or `read_saif` commands can be used to read activities from a file based on simulation. If no simulation activities are available, the `set_power_activity` command should be used to set the activity of input ports or pins in the design. The default input activity and duty for inputs are 0.1 and 0.5 respectively. The activities are propagated from annotated input ports or pins through gates and used in the power calculations.
 
 ```
 Group                  Internal  Switching    Leakage      Total

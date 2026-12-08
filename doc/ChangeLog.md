@@ -3,6 +3,19 @@
 This file summarizes user visible changes for each release.
 See [API changes](ApiChanges.md) for changes to the STA API.
 
+## 2026/12/08
+
+The `read_fst` command reads activities from FST (Fast Signal Trace)
+files, as written by Verilator, Icarus Verilog, GHDL or GTKWave's
+vcd2fst. It takes the same arguments as `read_vcd`. FST files are much
+smaller than VCD files, and usually smaller than gzip compressed VCD
+files.
+
+```tcl
+read_fst [-scope scope] [-mode mode_name]
+         [-begin_time begin_time] [-end_time end_time] filename
+```
+
 ## 2026/11/21
 
 The cmake build no longer enables tclreadline by default because

@@ -338,6 +338,25 @@ cc_binary(
     ],
 )
 
+# FST waveform reader used by read_fst.
+cc_library(
+    name = "fstapi",
+    srcs = [
+        "libfst/fastlz.c",
+        "libfst/fastlz.h",
+        "libfst/fst_win_unistd.h",
+        "libfst/fstapi.c",
+        "libfst/lz4.c",
+        "libfst/lz4.h",
+    ],
+    hdrs = ["libfst/fstapi.h"],
+    copts = ["-w"],
+    includes = ["libfst"],
+    # Avoid needing an autoconf config.h.
+    local_defines = ["FST_CONFIG_INCLUDE=<fstapi.h>"],
+    deps = ["@zlib"],
+)
+
 cc_library(
     name = "opensta_lib",
     srcs = parser_cc +
@@ -389,6 +408,7 @@ cc_library(
         "power/Power.hh",
         "power/VcdParse.hh",
         "power/VcdReader.hh",
+        "power/FstReader.hh",
         "power/SaifReader.hh",
         "sdf/SdfReader.hh",
         "sdf/ReportAnnotation.hh",
@@ -443,6 +463,7 @@ cc_library(
     visibility = ["//:__subpackages__"],
     deps = [
         ":config",
+        ":fstapi",
         "@cudd",
         "@eigen",  # keep. Is used, but with <>-includes
         "@rules_flex//flex:current_flex_toolchain",
